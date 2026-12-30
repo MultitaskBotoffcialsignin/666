@@ -105,5 +105,33 @@ let audio=null,osc=null,gain=null;
 document.getElementById('sound').onclick=()=>{if(audio){audio.close();audio=null;document.getElementById('sound').textContent='ENABLE STATIC AUDIO';add('Audio transmission stopped.');return}audio=new(window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=.025;gain.connect(audio.destination);osc=audio.createOscillator();osc.type='sawtooth';osc.frequency.value=60;osc.connect(gain);osc.start();document.getElementById('sound').textContent='STOP STATIC AUDIO';add('Low static hum activated.','signal')};
 setInterval(()=>{if(Math.random()<.48)event()},9000);
 </script>
-</body>
+
+<!-- Fullscreen scare overlay: fullscreen is requested only after a user click. -->
+<style>
+#entryOverlay{position:fixed;inset:0;z-index:1000;background:#030405;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#entryOverlay .entryBox{max-width:560px;border:1px solid #4b171b;padding:32px;background:#090a0c;box-shadow:0 0 35px #ff202022}
+#entryOverlay h2{font-size:clamp(28px,6vw,48px);color:#ff3038;letter-spacing:3px}
+#entryOverlay p{color:#899196;line-height:1.7}
+#entryOverlay button{margin-top:18px;padding:16px 24px;border-color:#ff3038;color:#ff646b}
+#exitNotice{display:none;position:fixed;inset:0;z-index:999;background:#050607ed;align-items:center;justify-content:center;text-align:center;padding:24px;color:#ff3038;letter-spacing:3px;font-size:clamp(24px,5vw,48px)}
+#exitNotice small{display:block;font-size:12px;color:#9aa1a4;letter-spacing:1px;margin-top:18px}
+</style>
+<div id="entryOverlay"><div class="entryBox"><h2>YOU FOUND THE FREQUENCY</h2><p>Enter the station? The experience may switch to fullscreen. You can always leave fullscreen using your browser's normal controls.</p><button id="enterStation">ENTER THE STATION</button></div></div>
+<div id="exitNotice">SIGNAL LOST<small>YOU LEFT THE STATION. Refresh to tune in again.</small></div>
+<script>
+(()=>{
+ const overlay=document.getElementById('entryOverlay');
+ const notice=document.getElementById('exitNotice');
+ let entered=false;
+ document.getElementById('enterStation').addEventListener('click',async()=>{
+   entered=true; overlay.style.display='none';
+   try{await document.documentElement.requestFullscreen();}
+   catch(e){console.info('Fullscreen was not available; continuing in normal view.');}
+ });
+ document.addEventListener('fullscreenchange',()=>{
+   if(entered&&!document.fullscreenElement){notice.style.display='flex';}
+ });
+})();
+</script>
+\n</body>
 </html>
