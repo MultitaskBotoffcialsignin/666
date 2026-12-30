@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>AIR FM 666 — The Haunted Frequency</title>
+<style>
+:root{--red:#ff3038;--green:#8bffb0;--dim:#7b858b;--panel:#101316;--line:#30363a}
+*{box-sizing:border-box}
+body{margin:0;background:#070809;color:#d8dedf;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 4px);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:radial-gradient(ellipse at center,transparent 45%,#000 100%)}
+.wrap{max-width:1000px;margin:auto;padding:26px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--dim);font-size:12px;letter-spacing:2px}
+.live{color:var(--red);animation:blink 1.2s infinite}
+h1{font-size:clamp(38px,8vw,78px);letter-spacing:-4px;line-height:.95;margin:42px 0 8px;color:#f5f5f5;text-shadow:0 0 18px #ff303844}
+h1 span{color:var(--red)}
+.sub{color:var(--dim);letter-spacing:3px;font-size:12px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:28px}
+.panel{background:linear-gradient(145deg,#121518,#090a0c);border:1px solid var(--line);padding:22px;box-shadow:0 12px 40px #0008}
+.label{font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:14px}
+.radio{border:1px solid #41494d;background:#090b0d;padding:18px;margin-bottom:20px}
+.frequency{font-size:clamp(42px,8vw,68px);color:var(--green);text-shadow:0 0 16px #8bffb055;letter-spacing:2px}
+.frequency small{font-size:18px;color:#526c5a}
+.meter{height:8px;display:flex;gap:4px;margin:15px 0}
+.meter i{flex:1;background:#26352b}.meter i:nth-child(-n+8){background:#7cff9b;box-shadow:0 0 5px #7cff9b44}
+button{font:inherit;background:#171b1e;color:#dce2e4;border:1px solid #424a4f;padding:11px 15px;cursor:pointer;letter-spacing:1px;transition:.15s}
+button:hover{border-color:var(--red);color:#fff;box-shadow:0 0 12px #ff303822}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.log{height:230px;overflow:auto;background:#050607;border:1px solid #252a2d;padding:14px;color:#8b969a;font-size:12px;line-height:1.7}
+.log p{margin:0 0 8px}.log .bad{color:var(--red)}.log .signal{color:var(--green)}
+.chat{display:flex;gap:8px;margin-top:12px}
+input{min-width:0;flex:1;background:#050607;border:1px solid #343a3e;color:#dce2e4;padding:12px;font:inherit}
+.status{font-size:11px;color:var(--dim);margin-top:14px}
+.footer{text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:30px;color:#515a5e;font-size:11px;letter-spacing:2px}
+@keyframes blink{50%{opacity:.2}}
+@keyframes static{0%,100%{opacity:.04}50%{opacity:.14}}
+body.glitch{animation:static .12s 5;background:#10080a}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}.top{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div>AIR FM // PARANORMAL BROADCAST</div><div class="live">● SIGNAL LIVE</div></header>
+<h1>AIR FM <span>666</span></h1>
+<div class="sub">THE FREQUENCY THAT SHOULD NOT EXIST</div>
+<div class="grid">
+<section class="panel">
+<div class="label">ANALOG RECEIVER / UNKNOWN ORIGIN</div>
+<div class="radio">
+<div class="label">CURRENT FREQUENCY</div>
+<div class="frequency" id="freq">66.6 <small>MHz</small></div>
+<div class="meter" id="meter"></div>
+<div class="status" id="signal">SIGNAL: UNSTABLE // SOURCE: UNKNOWN</div>
+</div>
+<div class="controls">
+<button id="scan">⟲ SCAN FREQUENCY</button><button id="tune">TUNE TO 66.6</button><button id="sound">ENABLE STATIC AUDIO</button><button id="disturb">DISTURB SIGNAL</button>
+</div>
+<div class="status">Headphones recommended. Keep your volume comfortable. Audio starts only when you press its button.</div>
+</section>
+<section class="panel">
+<div class="label">RECEIVED TRANSMISSIONS / LIVE LOG</div>
+<div class="log" id="log" aria-live="polite">
+<p>Receiver initialized…</p><p>Searching for broadcast source…</p><p class="signal">66.6 MHz detected.</p><p class="bad">Unknown station is transmitting.</p>
+</div>
+<div class="chat"><input id="message" maxlength="120" placeholder="Ask the station something…" autocomplete="off"><button id="send">SEND</button></div>
+<div class="status">A voice may answer. It is only a scripted experience.</div>
+</section>
+</div>
+<div class="footer">AIR FM 666 // KEEP LISTENING? // SIGNAL LOST</div>
+</div>
+<script>
+const log=document.getElementById('log'),freq=document.getElementById('freq'),signal=document.getElementById('signal');
+const lines=[
+"…you found us again.",
+"Do not turn the dial. We can hear the clicks.",
+"Someone left the transmitter on. It wasn't me.",
+"Your signal is coming from somewhere underground.",
+"Is the red light on your receiver blinking?",
+"There's a second station hiding behind this one.",
+"Stay on this frequency. The others are just noise.",
+"…hello? Is anyone still listening?",
+"Broadcast received. Reply not authorized.",
+"Something is repeating your last transmission."
+];
+const replies={
+"who are you":["The voice between stations.","I'm the night operator. I don't remember my name.","Just a signal. Nothing more."],
+"where":["Somewhere between 66.5 and 66.7.","The transmitter room is locked. The key is missing.","Not on any map you have."],
+"help":["This is a fictional broadcast. You're safe outside the story.","The station can only speak through this page.","Try scanning. Maybe the signal will change."],
+"hello":["…hello, listener.","You took your time.","We were just talking about you."],
+"default":["The station crackles, but no clear answer comes through.","A strange voice whispers: 'Try asking who I am.'","Static swallows the reply.","The signal repeats your words a moment too late."]
+};
+function add(text,cls=''){const p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;log.appendChild(p);log.scrollTop=log.scrollHeight}
+function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function event(){add(random(lines),Math.random()<.35?'bad':'signal');if(Math.random()<.28){document.body.classList.add('glitch');setTimeout(()=>document.body.classList.remove('glitch'),700)}}
+for(let i=0;i<24;i++){const bar=document.createElement('i');document.getElementById('meter').appendChild(bar)}
+document.getElementById('scan').onclick=()=>{let n=(88+Math.random()*12).toFixed(1);freq.innerHTML=n+' <small>MHz</small>';signal.textContent='SIGNAL: '+(Math.random()<.5?'WEAK':'CLEAR')+' // STATION: '+random(['NONE','STATIC','UNKNOWN']);add('Scanning… '+n+' MHz');setTimeout(()=>{freq.innerHTML='66.6 <small>MHz</small>';signal.textContent='SIGNAL: UNSTABLE // SOURCE: UNKNOWN';event()},1200)};
+document.getElementById('tune').onclick=()=>{freq.innerHTML='66.6 <small>MHz</small>';add('Tuned to 66.6 MHz.','bad');event()};
+document.getElementById('disturb').onclick=()=>{document.body.classList.add('glitch');setTimeout(()=>document.body.classList.remove('glitch'),850);add('SIGNAL DISTURBANCE DETECTED','bad');event()};
+document.getElementById('send').onclick=sendMessage;
+document.getElementById('message').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+function sendMessage(){const input=document.getElementById('message'),text=input.value.trim();if(!text)return;add('YOU: '+text);input.value='';let key=Object.keys(replies).find(k=>k!=='default'&&text.toLowerCase().includes(k));setTimeout(()=>add('STATION: '+random(replies[key||'default']),'bad'),600+Math.random()*1000)}
+let audio=null,osc=null,gain=null;
+document.getElementById('sound').onclick=()=>{if(audio){audio.close();audio=null;document.getElementById('sound').textContent='ENABLE STATIC AUDIO';add('Audio transmission stopped.');return}audio=new(window.AudioContext||window.webkitAudioContext)();gain=audio.createGain();gain.gain.value=.025;gain.connect(audio.destination);osc=audio.createOscillator();osc.type='sawtooth';osc.frequency.value=60;osc.connect(gain);osc.start();document.getElementById('sound').textContent='STOP STATIC AUDIO';add('Low static hum activated.','signal')};
+setInterval(()=>{if(Math.random()<.48)event()},9000);
+</script>
+</body>
+</html>
